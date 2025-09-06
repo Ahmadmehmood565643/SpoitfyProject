@@ -37,6 +37,7 @@
               <span>We'll keep you updated on new episodes</span>
               <a href="/genre/podcasts-web">Browse podcasts</a>
             </section>
+            <div class="song-list"></div>
           </div>
         </div>
         <footer class="sidebar-footer">
@@ -95,6 +96,29 @@
   </div>
 </div>
          </div>
-          <script src="script.js"></script>
+         <div class="song-right">
+  <!-- the only always-visible control -->
+  <button class="icon-btn mini-play" data-index="${index}" title="Play">
+    <i class="fa-solid fa-play"></i>
+  </button>
+
+  <!-- 3-dot menu with all other actions -->
+  <button class="item-menu" aria-haspopup="menu" aria-expanded="false" title="More">
+    <i class="fa-solid fa-ellipsis-vertical"></i>
+  </button>
+  <div class="menu" role="menu">
+    <button class="menu-play" role="menuitem" data-index="${index}">
+      <i class="fa-solid fa-play"></i> Play
+    </button>
+    <a class="menu-download" role="menuitem"
+       href="${BASE_URL + encodeURIComponent(song)}" download>
+      <i class="fa-solid fa-download"></i> Download
+    </a>
+  </div>
+</div>
+         <!-- example only; your list buttons are built by JS -->
+<i class="fa-solid fa-ellipsis-vertical"></i>
+<script src="https://cdn.jsdelivr.net/npm/jsmediatags@latest/dist/jsmediatags.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
